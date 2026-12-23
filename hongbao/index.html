@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>羊年红包封面 · 70 款动态方案</title>
+<title>羊年红包封面 · 73 款动态方案</title>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#141418;color:#eee;font-family:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
@@ -48,7 +48,7 @@
 </head>
 <body>
 <header>
-  <h1>羊年红包封面 · 70 款动态方案</h1>
+  <h1>羊年红包封面 · 73 款动态方案</h1>
   <p>点任意一款进入预览，点「開」拆红包。可以按风格、人群筛选。</p>
   <div class="chips" id="chips"></div>
   <div class="chips" id="chips2"></div>
@@ -1189,6 +1189,98 @@ SCENES.push((() => {
   } };
 })());
 ['恶搞', '恶搞', '爆款', '爆款', '恶搞', '爆款'].forEach((st, i) => { const s = SCENES[SCENES.length - 6 + i]; s.style = '小红书同款'; s.aud = ['年轻人', '全年龄', '长辈', '打工人', '年轻人', '全年龄'][i]; });
+// ======================= 数码热点 · 原创（不使用任何品牌标识） =======================
+// 折叠屏：合上 → 展开 → 屏幕里是红包
+SCENES.push((() => {
+  const [bg, b] = off(); b.fillStyle = LG(b, 0, 0, W, H, [[0, '#f4f1ec'], [1, '#dcd6cc']]); b.fillRect(0, 0, W, H);
+  function phoneHalf(x, w, h, lit, t) {
+    x.fillStyle = '#c9c2b6'; x.beginPath(); x.roundRect(-4, -4, w + 8, h + 8, 34); x.fill();
+    x.fillStyle = '#111'; x.beginPath(); x.roundRect(0, 0, w, h, 30); x.fill();
+  }
+  return { name: '折叠新年', cat: '数码', tip: '这一年，打开新的一面', draw(x, t) {
+    x.drawImage(bg, 0, 0);
+    const T = 6, p = (t % T) / T, u = p < .15 ? 0 : p > .85 ? 1 - (p - .85) / .15 : ease(clamp((p - .15) / .35, 0, 1));
+    const ph = 520, pw = 230, cx = 478, top = 290;
+    // 阴影
+    x.fillStyle = 'rgba(0,0,0,.12)'; ell(x, cx, top + ph + 30, pw * (1 + u) * .9, 20);
+    // 右半（固定）
+    x.save(); x.translate(cx, top); phoneHalf(x, pw, ph);
+    // 左半（翻开）
+    x.restore();
+    x.save(); x.translate(cx, top); x.scale(-(u * 2 - 1) || .001, 1); x.fillStyle = u < .5 ? '#bfb6a8' : '#111'; x.beginPath(); x.roundRect(0, 0, pw, ph, 30); x.fill();
+    if (u < .5) { x.fillStyle = '#2a2a2a'; x.beginPath(); x.roundRect(pw - 90, 24, 66, 120, 22); x.fill(); x.fillStyle = '#444'; dot(x, pw - 57, 54, 18); dot(x, pw - 57, 112, 18); }
+    x.restore();
+    if (u > .5) {
+      const a = (u - .5) * 2, sx = cx - pw + 14, sw = pw * 2 - 28;
+      x.save(); x.globalAlpha = a; x.beginPath(); x.roundRect(sx, top + 14, sw, ph - 28, 22); x.clip();
+      x.fillStyle = LG(x, 0, top, 0, top + ph, [[0, '#e8453a'], [1, '#b8241c']]); x.fillRect(sx, top, sw, ph);
+      glow(x, cx, top + 200, 200, 'rgba(255,210,120,.5)');
+      text(x, '开年', cx, top + 190, 90, '#ffe3a8', { weight: 300, font: '"Songti SC","STSong",serif', spacing: 10 });
+      text(x, 'NEW YEAR, UNFOLDED', cx, top + 280, 18, 'rgba(255,227,168,.7)', { weight: 500, spacing: 4, font: '"Avenir Next",sans-serif' });
+      for (let i = 0; i < 10; i++) { const q = (t * .4 + i / 10) % 1; coin(x, sx + 30 + hash(i) * (sw - 60), top + ph - 30 - q * 200, 12, Math.abs(Math.cos(t * 5 + i)), 1 - q); }
+      x.restore();
+      x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(cx - 1, top + 14, 2, ph - 28);
+    }
+    text(x, '打开新的一面', W / 2, 160, 56, '#2b2b2b', { weight: 300, spacing: 8 });
+    text(x, u < .3 ? '合上的时候，是旧年' : '展开以后，是新年', W / 2, 225, 24, '#8a8278', { weight: 400 });
+  } };
+})());
+// 智能手表：抬腕 → 收到红包通知
+SCENES.push((() => {
+  const [bg, b] = off(); b.fillStyle = LG(b, 0, 0, 0, H, [[0, '#14161c'], [1, '#262a33']]); b.fillRect(0, 0, W, H);
+  return { name: '抬腕见财', cat: '数码', tip: '抬腕见财', draw(x, t) {
+    x.drawImage(bg, 0, 0);
+    const T = 6, p = (t % T) / T, lift = ease(clamp(p / .2, 0, 1)), noti = p > .3, buzz = p > .3 && p < .42 ? Math.sin(t * 80) * 4 : 0;
+    const cx = 478 + buzz, cy = 560 - lift * 30;
+    // 表带
+    x.fillStyle = '#c8322b'; x.beginPath(); x.roundRect(cx - 120, cy - 330, 240, 190, 30); x.roundRect(cx - 120, cy + 140, 240, 300, 30); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.15)'; for (let i = 0; i < 6; i++) { dot(x, cx, cy + 220 + i * 34, 7); }
+    // 表壳
+    x.fillStyle = '#9a9ea8'; x.beginPath(); x.roundRect(cx - 170, cy - 200, 340, 400, 86); x.fill();
+    x.fillStyle = '#000'; x.beginPath(); x.roundRect(cx - 156, cy - 186, 312, 372, 74); x.fill();
+    x.fillStyle = '#9a9ea8'; x.beginPath(); x.roundRect(cx + 166, cy - 80, 22, 60, 8); x.fill();
+    x.save(); x.beginPath(); x.roundRect(cx - 146, cy - 176, 292, 352, 66); x.clip();
+    if (!noti) {
+      // 表盘：一圈「财运」进度环 + 时间
+      const r = 110, pr = clamp(p / .3, 0, 1);
+      x.lineWidth = 22; x.lineCap = 'round'; x.strokeStyle = 'rgba(255,90,70,.25)'; x.beginPath(); x.arc(cx, cy - 10, r, 0, TAU); x.stroke();
+      x.strokeStyle = '#ff5a46'; x.beginPath(); x.arc(cx, cy - 10, r, -Math.PI / 2, -Math.PI / 2 + TAU * pr * .99); x.stroke();
+      text(x, '00:00', cx, cy - 18, 54, '#fff', { weight: 600, font: '"Avenir Next",sans-serif' });
+      text(x, '财运 ' + Math.round(pr * 100) + '%', cx, cy + 36, 22, '#ff9a8a', { weight: 600 });
+    } else {
+      const q = ease(clamp((p - .3) / .12, 0, 1));
+      x.fillStyle = '#1c1c1e'; x.fillRect(cx - 146, cy - 176, 292, 352);
+      x.save(); x.translate(cx, cy - 20 + (1 - q) * 300);
+      x.fillStyle = '#e8453a'; x.beginPath(); x.roundRect(-46, -150, 92, 116, 14); x.fill(); x.fillStyle = '#ffd77a'; dot(x, 0, -100, 18);
+      text(x, '收到一个红包', 0, 10, 28, '#fff', { weight: 700 });
+      text(x, '来自：新的一年', 0, 50, 20, '#aaa', { weight: 500 });
+      x.fillStyle = '#e8453a'; x.beginPath(); x.roundRect(-110, 80, 220, 54, 27); x.fill(); text(x, '打开', 0, 107, 24, '#fff', { weight: 700 });
+      x.restore();
+    }
+    x.restore();
+    if (buzz) for (const s of [-1, 1]) { x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 4; for (let k = 0; k < 2; k++) { x.beginPath(); x.arc(cx, cy, 230 + k * 24, s > 0 ? -.4 : Math.PI - .4, s > 0 ? .4 : Math.PI + .4); x.stroke(); } }
+    text(x, '抬腕见财', W / 2, 140, 60, '#fff', { weight: 300, spacing: 12 });
+  } };
+})());
+// 新机开箱
+SCENES.push((() => {
+  const [bg, b] = off(); b.fillStyle = '#f5f5f7'; b.fillRect(0, 0, W, H);
+  return { name: '开箱', cat: '数码', tip: '新年，开箱快乐', draw(x, t) {
+    x.drawImage(bg, 0, 0);
+    const T = 6, p = (t % T) / T, lid = ease(clamp((p - .15) / .3, 0, 1)), cx = 478, by = 560;
+    x.fillStyle = 'rgba(0,0,0,.08)'; ell(x, cx, by + 230, 260, 24);
+    x.fillStyle = '#fff'; x.fillRect(cx - 230, by - 80, 460, 300); x.strokeStyle = '#e2e2e6'; x.lineWidth = 3; x.strokeRect(cx - 230, by - 80, 460, 300);
+    // 里面：一只「新」小羊
+    if (lid > .2) { const up = ease(clamp((p - .35) / .25, 0, 1)); x.save(); x.beginPath(); x.rect(cx - 228, 0, 456, by - 78 + 1); x.rect(cx - 228, by - 80, 456, 300); x.clip(); wsheep(x, cx - 40, by + 60 - up * 150, 1.3, [], 'happy', t); x.restore(); glow(x, cx, by - 60, 260 * up, `rgba(255,200,120,${.5 * up})`); }
+    // 盖子
+    x.save(); x.translate(cx + lid * 260, by - 80 - lid * 230); x.rotate(lid * .35);
+    x.fillStyle = '#fff'; x.fillRect(-240, -90, 480, 100); x.strokeStyle = '#e2e2e6'; x.strokeRect(-240, -90, 480, 100);
+    text(x, '新年', 0, -40, 40, '#1d1d1f', { weight: 600, spacing: 10 }); x.restore();
+    text(x, '新年 · 新款', W / 2, 150, 64, '#1d1d1f', { weight: 600, spacing: 6 });
+    text(x, '更好的自己，现已到货。', W / 2, 225, 28, '#6e6e73', { weight: 400 });
+  } };
+})());
+SCENES.slice(-3).forEach((s, i) => { s.style = '数码'; s.aud = ['年轻人', '打工人', '年轻人'][i]; });
 // ======================= 画廊 + 预览 =======================
 const grid = document.getElementById('grid'), thumbs = [];
 SCENES.forEach((s, i) => {
@@ -1199,7 +1291,7 @@ SCENES.forEach((s, i) => {
 });
 
 const chips = document.getElementById('chips'), chips2 = document.getElementById('chips2');
-const FILTERS = ['全部', '小红书同款', '正常', '温馨', '整蛊', '搞怪', '搞笑', '酷炫', '简约', '国风', '可爱', '年轻人', '打工人', '长辈', '小朋友', '情侣', '女生', '投资人'];
+const FILTERS = ['全部', '小红书同款', '数码', '正常', '温馨', '整蛊', '搞怪', '搞笑', '酷炫', '简约', '国风', '可爱', '年轻人', '打工人', '长辈', '小朋友', '情侣', '女生', '投资人'];
 const WHOS = ['不限', '爸爸', '妈妈', '女儿', '儿子', '女婿', '姐姐', '外甥', '孙子', '孙女', '闺蜜'];
 let F1 = '全部', F2 = '不限';
 function applyF() { grid.querySelectorAll('.item').forEach(el => { const a = F1 === '全部' || el.dataset.style === F1 || el.dataset.aud === F1, b = F2 === '不限' || el.dataset.who === F2; el.style.display = a && b ? '' : 'none'; }); }
