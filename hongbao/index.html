@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>羊年红包封面 · 24 款动态方案</title>
+<title>羊年红包封面 · 64 款动态方案</title>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;background:#141418;color:#eee;font-family:-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
@@ -48,9 +48,10 @@
 </head>
 <body>
 <header>
-  <h1>羊年红包封面 · 24 款动态方案</h1>
+  <h1>羊年红包封面 · 64 款动态方案</h1>
   <p>点任意一款进入预览，点「開」拆红包。可以按风格、人群筛选。</p>
   <div class="chips" id="chips"></div>
+  <div class="chips" id="chips2"></div>
 </header>
 <div class="grid" id="grid"></div>
 
@@ -891,20 +892,196 @@ SCENES.push((() => {
 SCENES.slice(18).forEach(s => { s.style = '搞笑'; });
 [['搞笑', '打工人'], ['搞笑', '打工人'], ['搞笑', '年轻人'], ['搞笑', '全年龄'], ['搞笑', '年轻人'], ['搞笑', '打工人']].forEach((m, i) => { SCENES[18 + i].style = m[0]; SCENES[18 + i].aud = m[1]; });
 SCENES[18].aud = '投资人';
+// ======================= 送给谁 · 身份系列 =======================
+const WHO = [
+ { who: '爸爸', acc: ['glasses', 'tie'], age: 1, c: ['#1f3a5f', '#0f2238', '#e8c27a'],
+   N: ['给老爸', '辛苦一年，这次换我来发', '老爸，新年好'],
+   Wm: ['小时候你是我的靠山', '现在换我，也撑你一下', '换我撑你一下'],
+   P: ['检测到老爸有私房钱 ¥2,027', '放心，我没告诉妈。新年快乐！', '私房钱 +1，保密'],
+   F: ['钓鱼佬 · 年度冠军', '空军也是冠军，红包管够', '今年一定爆护'] },
+ { who: '妈妈', acc: ['curl', 'pearl'], age: 1, c: ['#a8324a', '#6e1a2e', '#ffd2a8'],
+   N: ['给老妈', '今年少操点心，多去玩', '老妈，新年好'],
+   Wm: ['你做的饭', '是我最想回的家', '最想回的家'],
+   P: ['唠叨额度：已用完', '开玩笑的，随便唠，我爱听', '唠叨额度已充满'],
+   F: ['广场舞 C 位 · 已预定', '今年继续当领舞', '领舞经费已到账'] },
+ { who: '女儿', acc: ['bow'], age: 0, c: ['#ff8fb1', '#e05a86', '#fff3c4'],
+   N: ['给闺女', '开开心心，慢慢长大', '闺女，新年快乐'],
+   Wm: ['你是我们', '收到过最好的礼物', '你是最好的礼物'],
+   P: ['压岁钱已由妈妈代为保管', '这次不收！全是你的', '这次全是你的'],
+   F: ['小公主驾到', '零食预算 +100%', '零食自由啦'] },
+ { who: '儿子', acc: ['cap'], age: 0, c: ['#3b7dd8', '#1d4f99', '#ffe08a'],
+   N: ['给儿子', '新的一年，健健康康', '儿子，新年快乐'],
+   Wm: ['慢慢长大', '别着急，我们都在', '我们都在'],
+   P: ['寒假作业检查中…… 0%', '骗你的！先拿红包，作业明天说', '作业明天再说'],
+   F: ['游戏时长 +1 小时', '仅限今天，过期不候', '今天可以多玩会'] },
+ { who: '女婿', acc: ['tie', 'glasses'], age: 1, c: ['#1f6b62', '#0f403a', '#f3d58a'],
+   N: ['给女婿', '一家人，新年好', '一家人，新年好'],
+   Wm: ['把她交给你', '我们很放心', '我们很放心'],
+   P: ['丈母娘考核中……第 3 / 100 题', '不考了，满分通过！', '考核满分通过'],
+   F: ['年度最佳女婿', '洗碗担当，实至名归', '洗碗辛苦费'] },
+ { who: '姐姐', acc: ['scarf', 'pearl'], age: 1, c: ['#6a4fb3', '#3e2a78', '#ffd6e8'],
+   N: ['给姐', '姐，新年好，越来越美', '姐，新年好'],
+   Wm: ['从小护着我的人', '这次换我给你发红包', '换我给你发'],
+   P: ['检测到你还欠我一顿饭', '红包先抵着，饭照样请', '饭照样请'],
+   F: ['姐，以后靠你罩了', '保护费，提前上交', '保护费已上交'] },
+ { who: '外甥', acc: ['cap'], age: 0, c: ['#2e9b5f', '#18663c', '#ffe08a'],
+   N: ['给外甥', '学习进步，天天开心', '外甥，新年好'],
+   Wm: ['又长高了一大截', '明年再来比比', '又长高了'],
+   P: ['领取条件：背完九九乘法表', '算了算了，直接给你', '直接给你'],
+   F: ['外甥打灯笼', '——照舅（旧）发红包', '照舅发红包'] },
+ { who: '孙子', acc: ['tiger'], age: 0, c: ['#d9462b', '#9c2a17', '#ffd970'],
+   N: ['给大孙子', '平平安安，吃嘛嘛香', '大孙子，新年好'],
+   Wm: ['爷爷奶奶', '最疼的就是你', '最疼你'],
+   P: ['请先连叫十声「爷爷」', '叫一声就够啦，拿去吧', '叫一声就够'],
+   F: ['家里的小皇帝', '红包已上贡，请过目', '红包已上贡'] },
+ { who: '孙女', acc: ['bow', 'pigtail'], age: 0, c: ['#f07aa0', '#c44a74', '#fff0c8'],
+   N: ['给小孙女', '快快乐乐，漂漂亮亮', '小孙女，新年好'],
+   Wm: ['奶奶的小棉袄', '冬天有你，就不冷', '奶奶的小棉袄'],
+   P: ['红包被小猫叼走了！', '追回来啦，给你', '追回来啦'],
+   F: ['全家撒娇冠军', '撒一次娇，红包 +1', '撒娇有奖'] },
+ { who: '闺蜜', acc: ['shades', 'pearl'], age: 1, c: ['#ff6f61', '#c2413a', '#fff1d6'],
+   N: ['给闺蜜', '新的一年，也要美美的', '姐妹，新年好'],
+   Wm: ['这些年', '谢谢你一直在', '谢谢你一直在'],
+   P: ['检测到你又熬夜了', '红包拿去买眼霜，不许再熬', '拿去买眼霜'],
+   F: ['塑料姐妹情', '经检测：真金的', '真金姐妹情'] },
+];
+
+function wsheep(x, cx, cy, sc, acc, mood, t, opt = {}) {
+  x.save(); x.translate(cx, cy); x.scale(sc * (opt.flip ? -1 : 1), sc);
+  x.fillStyle = 'rgba(0,0,0,.15)'; ell(x, 0, 92, 80, 12);
+  x.fillStyle = '#3a2d2d'; for (const lx of [-40, -14, 14, 40]) x.fillRect(lx - 6, 40, 12, 48);
+  x.fillStyle = '#fff'; for (let i = 0; i < 10; i++) dot(x, Math.cos(i / 10 * TAU) * 62, Math.sin(i / 10 * TAU) * 42, 32); dot(x, 0, 0, 58);
+  if (acc.includes('scarf')) { x.fillStyle = '#e85242'; x.beginPath(); x.ellipse(58, 6, 34, 14, -.3, 0, TAU); x.fill(); x.fillRect(50, 6, 14, 40); }
+  if (acc.includes('tie')) { x.fillStyle = '#c8322b'; x.beginPath(); x.moveTo(60, 8); x.lineTo(72, 8); x.lineTo(76, 46); x.lineTo(66, 56); x.lineTo(56, 46); x.closePath(); x.fill(); }
+  if (acc.includes('pearl')) { x.fillStyle = '#fffaf0'; for (let i = 0; i < 7; i++) dot(x, 44 + i * 7, 14 + Math.sin(i / 6 * Math.PI) * 12, 4.5); }
+  // 头
+  const hx = 70, hy = -34;
+  if (acc.includes('curl')) { x.fillStyle = '#5a3a2a'; for (let i = 0; i < 7; i++) dot(x, hx - 30 + i * 10, hy - 30 + Math.sin(i) * 4, 13); }
+  x.fillStyle = '#3a2d2d'; ell(x, hx, hy, 34, 31); ell(x, hx - 30, hy - 10, 14, 7, .5);
+  if (acc.includes('pigtail')) { x.fillStyle = '#fff'; dot(x, hx - 30, hy - 30, 14); dot(x, hx + 28, hy - 32, 14); }
+  // 脸
+  const ex = hx + 6, ey = hy - 6;
+  x.lineCap = 'round';
+  if (mood === 'happy') { x.strokeStyle = '#fff'; x.lineWidth = 4; for (const d of [-10, 10]) { x.beginPath(); x.arc(ex + d, ey + 2, 6, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); } }
+  else if (mood === 'shock') { x.fillStyle = '#fff'; dot(x, ex - 10, ey, 8); dot(x, ex + 10, ey, 8); x.fillStyle = '#000'; dot(x, ex - 10, ey, 3); dot(x, ex + 10, ey, 3); x.fillStyle = '#ff9aa8'; ell(x, ex, ey + 18, 6, 8); }
+  else if (mood === 'wink') { x.fillStyle = '#fff'; dot(x, ex - 10, ey, 5); x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.moveTo(ex + 4, ey); x.lineTo(ex + 16, ey); x.stroke(); }
+  else { x.fillStyle = '#fff'; dot(x, ex - 10, ey, 5); dot(x, ex + 10, ey, 5); x.fillStyle = '#000'; dot(x, ex - 9, ey, 2.5); dot(x, ex + 11, ey, 2.5); }
+  if (mood !== 'shock') { x.fillStyle = 'rgba(255,140,160,.7)'; ell(x, ex - 20, ey + 14, 7, 4); ell(x, ex + 20, ey + 14, 7, 4); x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(ex, ey + 12, 6, Math.PI * .2, Math.PI * .8); x.stroke(); }
+  if (acc.includes('glasses')) { x.strokeStyle = '#d8c08a'; x.lineWidth = 3; x.beginPath(); x.arc(ex - 10, ey, 10, 0, TAU); x.moveTo(ex + 20, ey); x.arc(ex + 10, ey, 10, 0, TAU); x.moveTo(ex - 1, ey); x.lineTo(ex + 1, ey); x.stroke(); }
+  if (acc.includes('shades') || opt.shades) { x.fillStyle = '#111'; x.beginPath(); x.roundRect(ex - 24, ey - 9, 20, 15, 5); x.roundRect(ex + 2, ey - 9, 20, 15, 5); x.fill(); x.fillRect(ex - 6, ey - 5, 10, 3); x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(ex - 20, ey - 6, 6, 3); }
+  if (acc.includes('bow')) { x.fillStyle = '#ff4f8b'; x.beginPath(); x.moveTo(hx - 6, hy - 30); x.lineTo(hx - 30, hy - 46); x.lineTo(hx - 30, hy - 14); x.closePath(); x.moveTo(hx - 6, hy - 30); x.lineTo(hx + 18, hy - 46); x.lineTo(hx + 18, hy - 14); x.closePath(); x.fill(); x.fillStyle = '#ff86b0'; dot(x, hx - 6, hy - 30, 7); }
+  if (acc.includes('cap')) { x.fillStyle = '#2f6fd6'; x.beginPath(); x.arc(hx, hy - 16, 30, Math.PI, 0); x.fill(); x.fillRect(hx, hy - 20, 46, 8); x.fillStyle = '#fff'; dot(x, hx, hy - 46, 5); }
+  if (acc.includes('tiger')) { x.fillStyle = '#f39a1e'; x.beginPath(); x.arc(hx, hy - 12, 36, Math.PI, 0); x.fill(); dot(x, hx - 28, hy - 40, 10); dot(x, hx + 28, hy - 40, 10); x.strokeStyle = '#3a2010'; x.lineWidth = 4; for (const d of [-14, 0, 14]) { x.beginPath(); x.moveTo(hx + d, hy - 46); x.lineTo(hx + d, hy - 32); x.stroke(); } text(x, '王', hx, hy - 30, 16, '#3a2010', { weight: 900 }); }
+  if (acc.includes('crown') || opt.crown) { x.fillStyle = '#ffd04a'; x.beginPath(); x.moveTo(hx - 24, hy - 32); x.lineTo(hx - 24, hy - 58); x.lineTo(hx - 10, hy - 44); x.lineTo(hx, hy - 64); x.lineTo(hx + 10, hy - 44); x.lineTo(hx + 24, hy - 58); x.lineTo(hx + 24, hy - 32); x.closePath(); x.fill(); }
+  x.restore();
+}
+
+const TONES = {
+  正常(d) {
+    const [c1, c2, gold] = d.c, [ti, sub, tip] = d.N;
+    const [bg, b] = off(); b.fillStyle = LG(b, 0, 0, 0, H, [[0, c1], [1, c2]]); b.fillRect(0, 0, W, H);
+    b.strokeStyle = gold; b.globalAlpha = .35; b.lineWidth = 2; b.strokeRect(50, 50, W - 100, H - 100); b.strokeRect(62, 62, W - 124, H - 124); b.globalAlpha = 1;
+    return { name: `${d.who} · ${ti}`, tip, draw(x, t) {
+      x.drawImage(bg, 0, 0);
+      for (let i = 0; i < 30; i++) { const p = (hash(i) + t * .06) % 1; x.fillStyle = gold; x.globalAlpha = Math.sin(p * Math.PI) * .7; dot(x, 90 + hash(i + 7) * (W - 180), 1050 - p * 900, 2 + hash(i + 3) * 3); }
+      x.globalAlpha = 1;
+      glow(x, 478, 570, 260, 'rgba(255,230,170,.18)');
+      wsheep(x, 440, 580 + Math.sin(t * 2) * 8, 1.6 - d.age * 0 - (d.age ? 0 : .2), d.acc, 'normal', t);
+      text(x, ti, W / 2, 210, 84, gold, { weight: 500, font: '"Songti SC","STSong",serif', spacing: 8 });
+      text(x, sub, W / 2, 310, 30, 'rgba(255,255,255,.85)', { weight: 300, spacing: 3 });
+      x.fillStyle = '#c8322b'; x.fillRect(W / 2 - 34, 940, 68, 68); text(x, d.who.slice(-1), W / 2, 974, 40, '#fff1d6', { weight: 700, font: '"Kaiti SC",serif' });
+    } };
+  },
+  温馨(d) {
+    const [c1, , gold] = d.c, [l1, l2, tip] = d.Wm;
+    const [bg, b] = off(); b.fillStyle = LG(b, 0, 0, 0, H, [[0, '#2a1d2e'], [.6, '#5a3340'], [1, '#8a4d3d']]); b.fillRect(0, 0, W, H);
+    b.fillStyle = '#3a2328'; b.fillRect(0, 740, W, 540);
+    b.fillStyle = LG(b, 0, 340, 0, 640, [[0, '#ffcf88'], [1, '#ff9f5a']]); b.fillRect(600, 360, 220, 260); b.strokeStyle = '#3a2328'; b.lineWidth = 10; b.strokeRect(600, 360, 220, 260); b.beginPath(); b.moveTo(710, 360); b.lineTo(710, 620); b.moveTo(600, 490); b.lineTo(820, 490); b.stroke();
+    const big = d.age === 0;
+    return { name: `${d.who} · 温馨`, tip, draw(x, t) {
+      x.drawImage(bg, 0, 0);
+      glow(x, 710, 490, 300, `rgba(255,190,110,${.25 + .05 * Math.sin(t * 2)})`);
+      for (let i = 0; i < 40; i++) { const p = (hash(i) + t * .05) % 1; x.fillStyle = 'rgba(255,240,220,.8)'; dot(x, (hash(i + 2) * W + Math.sin(t + i) * 20) % W, p * 820, 2 + hash(i + 5) * 2.5); }
+      // 大人 + 对象
+      wsheep(x, 280, 670, big ? 1.25 : 1.0, big ? [] : [], 'happy', t);
+      wsheep(x, big ? 470 : 500, big ? 700 : 670, big ? .8 : 1.25, d.acc, 'happy', t, { flip: true });
+      const q = (t % 3) / 3; x.save(); x.globalAlpha = Math.sin(q * Math.PI); x.fillStyle = '#ff6b81'; x.translate(390, 560 - q * 160); x.scale(1 + q * .3, 1 + q * .3); x.beginPath(); x.moveTo(0, 10); x.bezierCurveTo(-26, -12, -12, -34, 0, -18); x.bezierCurveTo(12, -34, 26, -12, 0, 10); x.fill(); x.restore();
+      text(x, l1, 110, 180, 54, '#fff1e0', { align: 'left', weight: 400, font: '"Songti SC","STSong",serif' });
+      text(x, l2, 110, 262, 40, 'rgba(255,225,190,.85)', { align: 'left', weight: 300, font: '"Songti SC","STSong",serif' });
+      text(x, `给${d.who}`, 110, 330, 24, gold, { align: 'left', weight: 400, spacing: 6 });
+    } };
+  },
+  整蛊(d) {
+    const [c1, c2, gold] = d.c, [alert, reveal, tip] = d.P;
+    return { name: `${d.who} · 整蛊`, tip, draw(x, t) {
+      const T = 6, p = (t % T) / T, rv = p > .5;
+      if (!rv) {
+        x.fillStyle = '#d9dde3'; x.fillRect(0, 0, W, H);
+        x.fillStyle = 'rgba(0,0,0,.08)'; for (let y = 0; y < H; y += 6) x.fillRect(0, y, W, 2);
+        const sh = p > .38 ? Math.sin(t * 60) * 10 : 0;
+        x.save(); x.translate(sh, 0);
+        x.fillStyle = 'rgba(0,0,0,.25)'; x.beginPath(); x.roundRect(118, 368, 730, 420, 26); x.fill();
+        x.fillStyle = '#fff'; x.beginPath(); x.roundRect(110, 356, 730, 420, 26); x.fill();
+        x.fillStyle = '#f4b400'; x.beginPath(); x.moveTo(475, 400); x.lineTo(515, 470); x.lineTo(435, 470); x.closePath(); x.fill(); text(x, '!', 475, 448, 36, '#fff', { weight: 900 });
+        text(x, '系统提示', 475, 515, 40, '#222', { weight: 800 });
+        text(x, alert, 475, 590, alert.length > 13 ? 30 : 36, '#c8322b', { weight: 700 });
+        const pr = clamp(p / .38, 0, 1); x.fillStyle = '#e6e6e6'; x.fillRect(190, 640, 570, 14); x.fillStyle = '#c8322b'; x.fillRect(190, 640, 570 * pr * .99, 14);
+        x.fillStyle = '#eee'; x.fillRect(110, 690, 730, 2); text(x, '确定', 475, 735, 32, '#2b6fd6', { weight: 600 });
+        x.restore();
+        text(x, `致 ${d.who}`, W / 2, 200, 36, '#555', { weight: 500 });
+      } else {
+        const q = clamp((p - .5) / .1, 0, 1);
+        x.fillStyle = LG(x, 0, 0, 0, H, [[0, c1], [1, c2]]); x.fillRect(0, 0, W, H);
+        x.save(); x.globalAlpha = .25; x.translate(478, 640); x.rotate(t * .3); x.fillStyle = gold; for (let i = 0; i < 16; i++) { x.rotate(TAU / 16); x.beginPath(); x.moveTo(0, 0); x.lineTo(1000, -70); x.lineTo(1000, 70); x.fill(); } x.restore();
+        const s = .5 + .5 * ease(q) + Math.sin(t * 8) * .02;
+        x.save(); x.translate(W / 2, 230); x.scale(s, s); x.rotate(-.06);
+        text(x, '骗你的！', 0, 0, 110, '#fff', { weight: 900, stroke: '#7a1010', lw: 16 }); text(x, '骗你的！', 0, 0, 110, gold, { weight: 900 }); x.restore();
+        text(x, reveal, W / 2, 360, reveal.length > 13 ? 32 : 38, '#fff', { weight: 700 });
+        wsheep(x, 440, 610 + Math.abs(Math.sin(t * 6)) * -30, 1.5, d.acc, 'wink', t);
+        for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + t; coin(x, 478 + Math.cos(a) * 330, 600 + Math.sin(a) * 150, 18, Math.abs(Math.cos(t * 4 + i)), 1); }
+      }
+    } };
+  },
+  搞怪(d) {
+    const [c1, c2, gold] = d.c, [ti, sub, tip] = d.F;
+    const [bg, b] = off(); b.fillStyle = gold; b.fillRect(0, 0, W, H);
+    b.fillStyle = c1; b.globalAlpha = .18; for (let y = 0; y < H; y += 28) for (let xx = (y / 28 % 2) * 14; xx < W; xx += 28) dot(b, xx, y, 5); b.globalAlpha = 1;
+    return { name: `${d.who} · 搞怪`, tip, draw(x, t) {
+      x.drawImage(bg, 0, 0);
+      x.save(); x.translate(478, 600); x.rotate(t * .4); x.fillStyle = c1; x.globalAlpha = .22; for (let i = 0; i < 12; i++) { x.rotate(TAU / 12); x.beginPath(); x.moveTo(0, 0); x.lineTo(900, -110); x.lineTo(900, 110); x.fill(); } x.restore();
+      const bounce = Math.abs(Math.sin(t * 4)), sq = 1 + (1 - bounce) * .12;
+      x.save(); x.translate(440, 660 - bounce * 80); x.scale(1 / sq, sq); x.rotate(Math.sin(t * 4) * .12); wsheep(x, 0, 0, 1.7, d.acc, Math.floor(t * 2) % 3 === 0 ? 'shock' : 'happy', t, { shades: !d.acc.includes('glasses') && !d.acc.includes('shades') && Math.floor(t / 2) % 2 === 0 }); x.restore();
+      x.strokeStyle = c2; x.lineWidth = 6; x.lineCap = 'round'; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { x.beginPath(); x.moveTo(478 + s * (230 + k * 16), 610 - k * 40); x.lineTo(478 + s * (270 + k * 16), 600 - k * 48); x.stroke(); }
+      for (let i = 0; i < 24; i++) { const p = (hash(i) + t * .2) % 1; x.save(); x.translate(hash(i + 1) * W, p * H); x.rotate(t * 3 + i); x.fillStyle = PAL[i % 7]; x.fillRect(-8, -4, 16, 8); x.restore(); }
+      x.save(); x.translate(W / 2, 210); x.rotate(-.05 + Math.sin(t * 3) * .02);
+      const fs = ti.length > 7 ? 70 : 88;
+      text(x, ti, 0, 0, fs, '#fff', { weight: 900, stroke: c2, lw: 18 }); text(x, ti, 0, 0, fs, c1, { weight: 900 }); x.restore();
+      x.fillStyle = c2; x.beginPath(); x.roundRect(W / 2 - 260, 300, 520, 64, 32); x.fill();
+      text(x, sub, W / 2, 332, sub.length > 12 ? 26 : 30, '#fff', { weight: 700 });
+    } };
+  },
+};
+const TONE_ORDER = ['正常', '温馨', '整蛊', '搞怪'];
+WHO.forEach(d => TONE_ORDER.forEach(tn => { const s = TONES[tn](d); s.cat = tn; s.style = tn; s.aud = d.who; s.who = d.who; SCENES.push(s); }));
 // ======================= 画廊 + 预览 =======================
 const grid = document.getElementById('grid'), thumbs = [];
 SCENES.forEach((s, i) => {
   const el = document.createElement('div'); el.className = 'item';
   el.innerHTML = `<div class="thumb"><canvas width="478" height="639"></canvas><div class="mini"><i>開</i></div></div><div class="name">${i + 1}. ${s.name}</div><span class="tag">${s.style}</span> <span class="tag">${s.aud}</span>`;
-  el.onclick = () => openModal(i); el.dataset.style = s.style; el.dataset.aud = s.aud; grid.appendChild(el);
+  el.onclick = () => openModal(i); el.dataset.style = s.style; el.dataset.aud = s.aud; el.dataset.who = s.who || ''; grid.appendChild(el);
   const cv = el.querySelector('canvas'); thumbs.push({ cv, ctx: cv.getContext('2d'), s, vis: false });
 });
 
-const chips = document.getElementById('chips'), FILTERS = ['全部', '搞笑', '酷炫', '简约', '国风', '可爱', '年轻人', '打工人', '长辈', '小朋友', '情侣', '女生', '投资人'];
-FILTERS.forEach(f => { const bt = document.createElement('button'); bt.textContent = f; if (f === '全部') bt.className = 'on';
-  bt.onclick = () => { chips.querySelectorAll('button').forEach(x => x.className = ''); bt.className = 'on';
-    grid.querySelectorAll('.item').forEach(el => el.style.display = (f === '全部' || el.dataset.style === f || el.dataset.aud === f) ? '' : 'none'); };
-  chips.appendChild(bt); });
+const chips = document.getElementById('chips'), chips2 = document.getElementById('chips2');
+const FILTERS = ['全部', '正常', '温馨', '整蛊', '搞怪', '搞笑', '酷炫', '简约', '国风', '可爱', '年轻人', '打工人', '长辈', '小朋友', '情侣', '女生', '投资人'];
+const WHOS = ['不限', '爸爸', '妈妈', '女儿', '儿子', '女婿', '姐姐', '外甥', '孙子', '孙女', '闺蜜'];
+let F1 = '全部', F2 = '不限';
+function applyF() { grid.querySelectorAll('.item').forEach(el => { const a = F1 === '全部' || el.dataset.style === F1 || el.dataset.aud === F1, b = F2 === '不限' || el.dataset.who === F2; el.style.display = a && b ? '' : 'none'; }); }
+function mkChips(box, list, set, first) { list.forEach(f => { const bt = document.createElement('button'); bt.textContent = f; if (f === first) bt.className = 'on';
+  bt.onclick = () => { box.querySelectorAll('button').forEach(x => x.className = ''); bt.className = 'on'; set(f); applyF(); }; box.appendChild(bt); }); }
+mkChips(chips, FILTERS, f => F1 = f, '全部');
+const lab = document.createElement('span'); lab.textContent = '送给：'; lab.style.cssText = 'color:#999;font-size:13px;align-self:center'; chips2.appendChild(lab);
+mkChips(chips2, WHOS, f => F2 = f, '不限');
 const io = new IntersectionObserver(es => es.forEach(e => { const th = thumbs.find(t => t.cv === e.target); if (th) th.vis = e.isIntersecting; }));
 thumbs.forEach(t => io.observe(t.cv));
 
